@@ -1,0 +1,193 @@
+/* «Напиши сам» (пилот в модуле 05): редактор, табель смены, протокол проверки и реакции цеха. */
+.mode-tabs.mode-tabs-5 { grid-template-columns: repeat(5, 1fr); }
+#tab-write .mode-index { color: var(--red); }
+
+/* Editor */
+.write-editor { display: grid; grid-template-columns: 44px minmax(0, 1fr); background: #1d303d; }
+.write-gutter, .write-editor textarea { font: 13px/1.75 var(--mono); margin: 0; padding: 14px 0; }
+.write-gutter { overflow: hidden; color: #63808b; text-align: right; padding-right: 10px; user-select: none; white-space: pre; border-right: 1px solid #2c4250; }
+.write-gutter .bad-line { color: #ffd2c7; background: #ac514655; box-shadow: 0 0 0 10px #ac514655; clip-path: inset(0 -10px); }
+.write-editor textarea { display: block; width: 100%; height: 280px; resize: vertical; min-height: 150px; border: 0; outline: none; background: transparent; color: #e3e8e2; caret-color: #f2d28c; padding-left: 12px; padding-right: 14px; tab-size: 4; white-space: pre; overflow: auto; }
+.write-editor textarea::placeholder { color: #5f7a84; }
+.write-editor:focus-within { box-shadow: inset 0 0 0 2px #b58f48; }
+body.large-code .write-gutter, body.large-code .write-editor textarea { font-size: 16px; }
+.write-toolbar { display: flex; align-items: center; gap: 16px; padding: 10px 14px; background: #243946; border-top: 1px solid #344753; }
+.write-toolbar .primary { min-width: 160px; }
+.write-toolbar .text-button { color: #a9b8b8; font-size: 10px; }
+.write-toolbar .text-button:hover { color: #f0f2ea; }
+.write-code-panel .code-bottom { font-size: 8px; line-height: 1.6; }
+
+/* Task card */
+.write-task h3 { font-size: 17px; line-height: 1.35; margin: 0 0 6px; }
+.write-statement { font-size: 13px; line-height: 1.65; color: #4f5c50; margin: 0 0 10px; }
+.write-hint { font-size: 12px; line-height: 1.6; background: #f4ecd4; border-left: 2px solid #c8a85a; padding: 8px 10px; color: #6f5c2c; margin: 0; display: flex; gap: 8px; align-items: flex-start; }
+.write-hint svg { margin-top: 2px; }
+
+/* Result */
+.write-real-tag { color: #507361; border-color: #a9bf9f; }
+.write-explanation > div { min-width: 0; }
+.write-explanation p { margin: 0; }
+.write-explanation.write-ok strong { color: var(--green); }
+.write-explanation.write-syntax strong, .write-explanation.write-runtime strong, .write-explanation.write-wrong strong, .write-explanation.write-structure strong, .write-explanation.write-limit strong { color: #9b4f3f; }
+.write-original { margin-top: 6px !important; font-size: 10px !important; color: #7b8578; }
+.write-original code { font: 11px var(--mono); background: #e5e8dc; padding: 2px 6px; overflow-wrap: anywhere; color: #4c5a4c; }
+.write-style { margin-top: 8px; font-size: 11px; color: #6c7a62; }
+.write-style strong { display: block; font-weight: 600; color: #6c7a62 !important; margin-bottom: 4px; }
+.write-style ul { margin: 0; padding-left: 16px; line-height: 1.65; }
+
+/* Scene: the shift sheet */
+.write-board { margin: 6px 19px 18px; padding-top: 14px; border-top: 1px solid #c9ccb9; }
+.write-board-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.write-board-heading .eyebrow { font-size: 9px; }
+.write-verdict { font: 700 10px var(--mono); letter-spacing: 1px; padding: 4px 8px; border: 1px solid #b9bea9; color: #8a917f; transform: rotate(-2deg); }
+.write-verdict.ok { color: var(--green); border-color: var(--green); }
+.write-verdict.fail { color: var(--red); border-color: var(--red); }
+.write-verdict.checking { color: #9b8546; border-color: #c8b277; }
+.write-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; align-items: center; margin-top: 10px; }
+.write-row-label { font: 9px var(--mono); letter-spacing: .6px; text-transform: uppercase; color: #7e8371; }
+.write-cards { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 46px; padding: 7px; border: 1px dashed #c9cdb9; background: #f4f2e9aa; }
+.write-cards-empty { font-size: 11px; color: #949a89; padding: 0 4px; }
+.write-card { font: 12px/1.4 var(--mono); padding: 6px 10px; border: 1px solid #c9d0bd; background: #fbfaf3; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-shadow: 1px 1px 0 #d8d6c6; color: var(--ink); }
+.write-card.ghost { background: transparent; border-style: dashed; color: #7d8574; box-shadow: none; }
+.write-card.match { border-color: #8fa983; background: #eef3e6; color: #3f6146; }
+.write-card.miss { border-color: #c48d7d; background: #f6e9e2; color: #9b4f3f; }
+.write-card.repeat { opacity: .8; }
+.write-card.stop { border-color: var(--red); color: var(--red); background: transparent; font-weight: 700; box-shadow: none; }
+.write-card.day-off { background: var(--green); border-color: var(--green); color: #f4f6ec; font-weight: 700; letter-spacing: 1px; transform: rotate(-3deg); animation: write-dayoff .45s ease-out; }
+.write-protocol { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.write-protocol li { display: flex; align-items: center; gap: 7px; font-size: 10.5px; line-height: 1.35; color: #858b7a; padding: 7px 8px; border: 1px solid #d6d8ca; background: #f1f0e6; }
+.write-step { flex: 0 0 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #c4c9b6; font: 9px var(--mono); border-radius: 50%; }
+.write-protocol li.pass { color: #3f6146; border-color: #a9bf9f; background: #eaf0e1; }
+.write-protocol li.pass .write-step { background: var(--green); border-color: var(--green); color: #fff; }
+.write-protocol li.fail { color: #9b4f3f; border-color: #d2a596; background: #f6e9e2; }
+.write-protocol li.fail .write-step { background: var(--red); border-color: var(--red); color: #fff; font-size: 12px; }
+
+.write-board-note { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #5d6a58; padding: 9px 12px; border-left: 2px solid #b9bea9; background: #f1f0e6; }
+.write-board-note.ok { border-left-color: var(--green); }
+.write-board-note.fail { border-left-color: var(--red); color: #7f4636; }
+.write-board-note code { font: 11px var(--mono); background: #e5e8dc; padding: 1px 5px; color: #4c5a4c; }
+
+/* Character reactions */
+#app .write-scene .speech.speech-silent, .write-scene .speech.speech-silent { justify-content: center; font-size: 26px; letter-spacing: 6px; color: #9b5b4c; line-height: 1; }
+.write-scene .factory-interrupted .decision-stamp, .write-scene .factory-reproach .decision-stamp { opacity: 1; color: var(--red); }
+.write-scene .factory-finished .decision-stamp { color: var(--green); }
+.write-scene .factory-interrupted .character-state, .write-scene .factory-reproach .character-state { background: var(--red); }
+.write-scene .factory-stuck .character-state { background: #bda25b; animation: blink 1s infinite; }
+.write-scene .factory-working .character-state { background: #bda25b; animation: blink 1s infinite; }
+.write-scene .factory-reproach .portrait { animation: write-reproach .7s ease-in-out; }
+.write-scene .factory-stuck .portrait { animation: write-stuck 1.4s ease-in-out infinite; transform-origin: center bottom; }
+.write-scene .factory-interrupted .portrait, .write-scene .factory-reproach .portrait { filter: saturate(.75); }
+.write-scene .factory-interrupted .speech, .write-scene .factory-reproach .speech { color: #9b5b4c; }
+.write-scene .factory-finished .speech { border-color: #a2b198; background: #f4f4e8; }
+.write-scene .factory-finished .character-label { border-top-color: var(--green); }
+@keyframes write-reproach { 0%, 100% { transform: rotate(0); } 40% { transform: rotate(-2deg) translateY(2px); } }
+@keyframes write-stuck { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
+@keyframes write-dayoff { from { transform: rotate(-12deg) scale(1.3); opacity: 0; } to { transform: rotate(-3deg) scale(1); opacity: 1; } }
+body.reduced-motion .write-scene .portrait, body.reduced-motion .write-card.day-off { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .write-scene .portrait, .write-card.day-off { animation: none !important; } }
+
+@media (max-width: 950px) {
+  .write-protocol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .write-row { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 650px) {
+  .mode-tabs.mode-tabs-5 { grid-template-columns: repeat(2, 1fr); }
+  .mode-tabs.mode-tabs-5 > button:last-child { grid-column: 1 / -1; }
+  .write-board { margin: 6px 10px 14px; }
+}
+
+/* Отдел учёта: коты в «Напиши сам» */
+.write-scene-cats .write-cat.unhappy .speech { color: #9b5b4c; }
+.write-scene-cats .write-cat.success .speech { border-color: #a2b198; background: #f4f4e8; }
+.write-scene-cats .write-cat.success .decision-stamp { opacity: 1; color: var(--green); }
+.write-scene-cats .write-cat.unhappy .decision-stamp { opacity: 1; color: var(--red); }
+.write-scene-cats .write-cat.unhappy .character-state { background: var(--red); }
+.write-scene-cats .write-cat.success .character-label { border-top-color: var(--green); }
+.write-scene-cats .write-cat.cat-working .character-state { background: #bda25b; animation: blink 1s infinite; }
+.write-scene-cats .write-cat.unhappy:not(.cat-stare) .portrait { filter: saturate(.75); }
+/* Немой укор: кот молча смотрит и медленно подаётся вперёд */
+.write-scene-cats .write-cat.cat-stare .portrait { animation: write-stare 2.6s ease-in-out infinite; transform-origin: center bottom; }
+@keyframes write-stare { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035) translateY(-2px); } }
+body.reduced-motion .write-scene-cats .portrait { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .write-scene-cats .portrait { animation: none !important; } }
+
+/* Картотека после выполнения */
+.write-bindings-row { align-items: start; }
+.write-bindings-row .binding-table-wrap { grid-area: auto; }
+.write-bindings { min-width: 0; }
+.write-bindings th, .write-bindings td { padding: 6px 10px; }
+.write-bindings tbody th code, .write-bindings td code { font-size: 11px; }
+.write-bindings td:last-child { font: inherit; }
+.write-bindings .empty-registry { font-size: 11px; color: #949a89; }
+
+/* Комиссия по сравнению: капибары в «Напиши сам» */
+.write-scene-capy .write-capy.unhappy .speech { color: #9b5b4c; }
+.write-scene-capy .write-capy.success .speech { border-color: #a2b198; background: #f4f4e8; }
+.write-scene-capy .write-capy.success .decision-stamp { opacity: 1; color: var(--green); }
+.write-scene-capy .write-capy.unhappy .decision-stamp { opacity: 1; color: var(--red); }
+.write-scene-capy .write-capy.unhappy .character-state { background: var(--red); }
+.write-scene-capy .write-capy.success .character-label { border-top-color: var(--green); }
+.write-scene-capy .write-capy.checking .character-state { background: #bda25b; animation: blink 1s infinite; }
+.write-scene-capy .write-capy.unhappy:not(.capy-stare) .portrait { filter: saturate(.8); }
+/* Немой укор: капибара невозмутимо смотрит, едва заметно покачиваясь */
+.write-scene-capy .write-capy.capy-stare .portrait { animation: write-stare 3.2s ease-in-out infinite; transform-origin: center bottom; }
+body.reduced-motion .write-scene-capy .portrait { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .write-scene-capy .portrait { animation: none !important; } }
+
+/* Несколько прогонов: строка на каждое подставленное значение */
+.write-case-caption { margin: 8px 0 0; font-size: 11px; line-height: 1.6; color: #7e8371; }
+.write-case-row { margin-top: 6px; }
+.write-case-row .write-row-label { text-transform: none; font-size: 10px; letter-spacing: 0; color: #5f6a58; }
+.write-case-row .write-cards { min-height: 38px; padding: 5px 7px; }
+.write-case-row.case-ok .write-cards { border-color: #b5c6a8; }
+.write-case-row.case-fail .write-cards { border-color: #d2a596; background: #f6ece6aa; }
+.write-card-nothing { font-style: italic; }
+.write-case-need { font: 9px var(--mono); letter-spacing: .5px; text-transform: uppercase; color: #9b4f3f; margin: 0 2px 0 6px; }
+
+/* Отдел принятия решений в «Напиши сам» */
+.write-scene-deciders .write-decider.unhappy .speech { color: #9b5b4c; }
+.write-scene-deciders .write-decider.success .speech { border-color: #a2b198; background: #f4f4e8; }
+.write-scene-deciders .write-decider.success .decision-stamp { opacity: 1; color: var(--green); }
+.write-scene-deciders .write-decider.unhappy .decision-stamp { opacity: 1; color: var(--red); }
+.write-scene-deciders .write-decider.unhappy .character-state { background: var(--red); }
+.write-scene-deciders .write-decider.checking .character-state { background: #bda25b; animation: blink 1s infinite; }
+.write-scene-deciders .write-decider.decider-stare .portrait { animation: write-stare 3s ease-in-out infinite; transform-origin: center bottom; }
+body.reduced-motion .write-scene-deciders .portrait { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .write-scene-deciders .portrait { animation: none !important; } }
+
+/* «Проще»: напоминание решать тем, что уже пройдено */
+.write-scope-hint { font-size: 11.5px; line-height: 1.55; color: #6b745f; margin: -4px 0 10px; }
+.write-scope-hint b { font: 700 9px var(--mono); letter-spacing: .8px; text-transform: uppercase; color: #8a6d2f; margin-right: 4px; }
+.write-scope { margin-top: 6px !important; font-size: 11px; color: #8a6d2f; }
+.write-board-note.scope { margin-top: 6px; border-left-color: #c8a85a; color: #6f5c2c; background: #f4ecd4; }
+
+/* Отдел логического согласования: роботы в «Напиши сам» */
+.write-scene-robots .write-robot.unhappy .speech { color: #9b5b4c; }
+.write-scene-robots .write-robot.success .speech { border-color: #a2b198; background: #f4f4e8; }
+.write-scene-robots .write-robot.success .decision-stamp { opacity: 1; color: var(--green); }
+.write-scene-robots .write-robot.unhappy .decision-stamp { opacity: 1; color: var(--red); }
+.write-scene-robots .write-robot.unhappy .character-state { background: var(--red); }
+.write-scene-robots .write-robot.checking .character-state { background: #bda25b; animation: blink 1s infinite; }
+.write-scene-robots .write-robot.robot-stare .portrait { animation: write-stare 2.8s ease-in-out infinite; transform-origin: center bottom; }
+body.reduced-motion .write-scene-robots .portrait { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .write-scene-robots .portrait { animation: none !important; } }
+
+/* Театральный гардероб: пингвины в «Напиши сам» */
+.write-scene-penguins .write-penguin.clerk-denied .speech { color: #9b5b4c; }
+.write-scene-penguins .write-penguin.clerk-working .speech { border-color: #a2b198; background: #f4f4e8; }
+.write-scene-penguins .write-penguin.clerk-working .decision-stamp { color: var(--green); }
+.write-scene-penguins .write-penguin.write-penguin-busy .character-state { background: #bda25b; animation: blink 1s infinite; }
+.write-scene-penguins .write-penguin.penguin-stare .portrait { animation: write-stare 2.6s ease-in-out infinite; transform-origin: center bottom; }
+body.reduced-motion .write-scene-penguins .portrait { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .write-scene-penguins .portrait { animation: none !important; } }
+.write-scene-penguins .write-case-row { grid-template-columns: minmax(112px, 34%) minmax(0, 1fr); }
+@media (max-width: 950px) { .write-scene-penguins .write-case-row { grid-template-columns: 1fr; } }
+
+/* Конструкторское бюро: бобры в «Напиши сам» */
+.write-scene-beavers .write-beaver.bureau-error .speech { color: #9b5b4c; }
+.write-scene-beavers .write-beaver.bureau-considered:not(.bureau-error) .speech { border-color: #a2b198; background: #f4f4e8; }
+.write-scene-beavers .write-beaver.bureau-considered:not(.bureau-error) .decision-stamp { color: var(--green); }
+.write-scene-beavers .write-beaver.write-beaver-busy .character-state { background: #bda25b; animation: blink 1s infinite; }
+.write-scene-beavers .write-beaver.beaver-stare .portrait { animation: write-stare 2.8s ease-in-out infinite; transform-origin: center bottom; }
+body.reduced-motion .write-scene-beavers .portrait { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .write-scene-beavers .portrait { animation: none !important; } }

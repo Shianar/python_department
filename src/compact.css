@@ -1,0 +1,146 @@
+/*
+  Compact layout for 13–14" laptop screens (MacBook Air / Pro 14).
+  The scene stays on the left; code, controls and output form a column
+  on the right that stays in view while the scene scrolls, so a learner
+  sees the code, the Run button and the characters' reaction together.
+  Monitors 1800 px wide and more keep the original layout.
+  #app in selectors outranks the per-module overrides in the other CSS files.
+*/
+@media (min-width: 1100px) and (max-width: 1799px) {
+  :root { --compact-side: 210px; --compact-workspace: clamp(360px, 31vw, 460px); }
+
+  /* Shell */
+  .sidebar { width: var(--compact-side); }
+  .app-content { margin-left: var(--compact-side); }
+  .brand { padding: 20px 20px 18px; }
+  .topbar { height: 48px; padding: 0 28px; }
+  #app main { max-width: none; padding: 16px 28px 0; }
+
+  /* Page heading: same voice, less height */
+  #app .page-heading { padding-bottom: 10px; }
+  #app .page-heading h1 { font-size: 40px; letter-spacing: -1.5px; margin: 8px 0 5px; }
+  #app .page-heading h1 br { display: none; }
+  #app .page-description { font-size: 12px; }
+  #app .module-stamp { width: 132px; margin: 0 14px 0 0; padding: 6px 5px 4px; }
+  #app .module-stamp > strong { font-size: 14.5px; line-height: 1.12; letter-spacing: .2px; margin: 4px 0; }
+  #app .mode-tabs { margin-top: 2px; }
+  #app .mode-tabs > button { padding: 10px 8px 9px; font-size: 11px; }
+  #app .lesson-heading { padding: 12px 0 10px; }
+
+  /* Lesson grid: scene left, workspace right */
+  #app #learning-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--compact-workspace);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 20px;
+    align-items: start;
+  }
+  #app #learning-panel > * { grid-column: 1; }
+  #app #learning-panel > .lesson-heading { grid-column: 1 / -1; grid-row: 1; }
+  #app #learning-panel > .scene { grid-row: 2; }
+  #app #learning-panel > .lesson-note { grid-row: 3; margin-top: 16px; }
+  #app #learning-panel > .theory { grid-row: 4; }
+  #app #learning-panel > .workspace {
+    grid-column: 2;
+    grid-row: 2 / 6;
+    position: sticky;
+    top: 10px;
+    max-height: calc(100vh - 20px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    margin-top: 0;
+    padding-bottom: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  /* Code → controls (Run) → output, so the Run button never falls below the fold */
+  #app .workspace > .code-and-result { display: contents; }
+  #app .workspace > .code-and-result > .code-panel { order: 1; flex-shrink: 0; }
+  #app .workspace > #control-panel { order: 2; flex-shrink: 0; }
+  #app .workspace > .code-and-result > .result-panel { order: 3; margin-top: 0; flex-shrink: 0; }
+
+  #app .code-top { padding: 8px 14px; }
+  #app .code-lines { font-size: 12.5px; min-height: 0; max-height: 42vh; padding: 10px 0; overflow: auto; }
+  #app .code-line { min-height: 20px; }
+  body.large-code #app .code-lines { font-size: 14px; }
+  #app .code-bottom { padding: 7px 14px; }
+  #app .result-top { padding: 7px 12px; }
+  #app .terminal { padding: 9px 13px; font-size: 12px; min-height: 36px; }
+  #app .execution-explanation { padding: 9px 12px; }
+  #app .execution-explanation p { font-size: 11px; line-height: 1.6; }
+
+  #app .input-panel, #app .quiz-panel { padding: 14px 16px 10px; }
+  #app .input-panel .section-heading, #app .quiz-panel .section-heading { margin-bottom: 12px; }
+  #app .variable-field { margin-bottom: 10px; }
+  #app .variable-field > label { font-size: 12px; margin-bottom: 4px; }
+  #app .variable-field > input, #app .variable-field > select { height: 36px; font-size: 13px; }
+  #app .input-hint { font-size: 11px; margin: 8px 0 12px; min-height: 0; line-height: 1.55; }
+  #app .age-range { margin-top: 12px; }
+  #app .quiz-panel h3 { font-size: 15px; }
+  #app .quiz-question { margin-bottom: 10px; }
+  #app .choice { padding: 7px 10px; font-size: 11px; }
+  #app .check-answer { margin-top: 10px; }
+  #app .quiz-pagination { padding-top: 10px; margin-top: 12px; flex-wrap: wrap; gap: 8px; }
+  #app .quiz-pagination > div { flex-wrap: wrap; }
+  #app .secondary-controls { margin-top: 8px; }
+  /* If the column is taller than the window, Run / Check stays pinned to its bottom edge */
+  #app .workspace .run-controls,
+  #app .workspace .check-answer {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    box-shadow: 0 0 0 8px #f2f1e8, 0 -10px 12px 2px #f2f1e8;
+  }
+
+  /* Characters: shorter strip, bubbles size to their text and stay aligned */
+  #app .characters { gap: 12px; padding: 8px 14px 0; }
+  #app .characters.cloakroom-characters { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 8px 12px 0; }
+  #app .characters.bureau-characters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #app .character .speech { height: auto; min-height: 54px; margin: 0; padding: 8px 11px; font-size: 11.5px; line-height: 1.55; }
+  #app .character .portrait-wrap { height: 128px; }
+  #app .character .portrait { height: 124px; max-width: 100%; width: auto; }
+  #app .character .character-label { min-height: 0; padding: 8px 0 9px; gap: 8px; }
+  #app .character .character-label h3 { font-size: 12px; line-height: 1.35; }
+  #app .character .character-label p { font-size: 9px; line-height: 1.45; }
+  @supports (grid-template-rows: subgrid) {
+    #app .characters { grid-template-rows: auto auto auto; row-gap: 0; }
+    #app .characters > .character { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  }
+  #app .factory-pipes { top: 116px; height: 44px; }
+  #app .cloakroom-rail { top: 104px; height: 90px; }
+
+  /* Wider scene blocks that were laid out for the full content width */
+  #app .factory-metrics { grid-template-columns: 1fr 1fr; }
+  #app .factory-metrics > :last-child { grid-column: 1 / -1; }
+  #app .list-operation-board { grid-template-columns: minmax(0, 1fr) minmax(170px, .8fr); }
+
+  #app .lesson-note { padding: 13px 16px; }
+  #app .lesson-note p { font-size: 11.5px; line-height: 1.7; }
+  #app .footer { margin-top: 20px; }
+}
+
+/* Very short windows (browser not in full screen, Dock visible): trim the strip further */
+@media (min-width: 1100px) and (max-width: 1799px) and (max-height: 820px) {
+  #app .page-heading h1 { font-size: 34px; }
+  #app .character .portrait-wrap { height: 108px; }
+  #app .character .portrait { height: 104px; }
+}
+
+/* Fix for every screen size: «ОПИСЬ СОСТАВЛЕНА» was wider than its stamp frame */
+.lists-module .module-stamp > strong { font-size: 17px; letter-spacing: .3px; }
+@media (min-width: 1100px) and (max-width: 1799px) {
+  #app .module-stamp > strong { font-size: 14.5px; letter-spacing: .2px; }
+}
+
+/* «Напиши сам» on laptop screens: task first, then the editor, then the output */
+@media (min-width: 1100px) and (max-width: 1799px) {
+  #app .write-workspace > #control-panel { order: 0; }
+  #app .write-editor textarea { height: clamp(150px, 30vh, 300px); }
+  #app .write-task h3 { font-size: 15px; }
+  #app .write-statement { font-size: 12.5px; margin-bottom: 8px; }
+  #app .write-board { margin: 4px 14px 14px; padding-top: 10px; }
+  #app .write-protocol li { font-size: 10px; padding: 6px; }
+}

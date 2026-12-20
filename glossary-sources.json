@@ -1,0 +1,9 @@
+{
+  "control": "https://docs.python.org/3/tutorial/controlflow.html",
+  "expressions": "https://docs.python.org/3/reference/expressions.html",
+  "types": "https://docs.python.org/3/library/stdtypes.html",
+  "builtins": "https://docs.python.org/3/library/functions.html",
+  "lists": "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists",
+  "math": "https://docs.python.org/3/library/math.html#math.isclose",
+  "exceptions": "https://docs.python.org/3/library/exceptions.html"
+}
